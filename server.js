@@ -47,15 +47,28 @@ const readingSchema = z.object({
   humidity: z.number().nullable().optional(),
   elevation_deg: z.number().nullable().optional(),
   weather: z.string().max(64).optional(),
-  location: z.object({ lat: z.number(), lon: z.number(), name: z.string().max(256).optional() }).optional(),
+  location: z.object({
+    lat: z.number(),
+    lon: z.number(),
+    alt: z.number().optional(),
+    vel: z.number().optional(),
+    name: z.string().max(256).optional()
+  }).optional(),
 });
 
 const app = express();
-app.use(cors({ origin: ["http://localhost:5173"], credentials: false }));
+app.use(cors()); // Allow all origins for dev
 app.use(express.json({ limit: "256kb" }));
 
 const memReadings = new Map();
-let latestPrediction = null;
+let latestPrediction = {
+  best_band: "L",
+  confidence: 0.95,
+  reasoning: "Initial system prediction: Optimal L-band selection for base orbital conditions.",
+  timestamp: Date.now(),
+  model_version: "sample-v1",
+  latency_ms: 0.0
+};
 
 let firebaseReady = false;
 try {
@@ -112,7 +125,7 @@ function rulePredict(r) {
   return {
     best_band: best[0],
     confidence: 0.5,
-    reasoning: `Rule-based selection, max adjusted: ${best[0]} (${best[1].toFixed(1)} dBm)`,
+    reasoning: `Rule-based selection, max adjusted: ${best[0]} (${best[1].toFixed(1)} dBm).`,
     timestamp: Math.floor(r.timestamp),
     model_version: "rule-v1",
     latency_ms: 1.0

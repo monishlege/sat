@@ -5,7 +5,7 @@ import { log, warn, error } from "../utils/logger";
 
 const MS_30_MIN = 30 * 60 * 1000;
 const NODE_URL = import.meta.env.VITE_NODE_URL || "http://localhost:3000";
-const POLL_INTERVAL_MS = 2000;
+const POLL_INTERVAL_MS = 1000;
 
 export function subscribeReadings(onData, onErr) {
   try {

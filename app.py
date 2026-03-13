@@ -77,7 +77,7 @@ def predict(reading: Reading):
       pred = clf.predict(X)[0]
       proba = clf.predict_proba(X)[0]
       conf = float(np.max(proba))
-      reason = f"Model selected {pred} with confidence {conf:.2f}."
+      reason = f"Model selected {pred} with confidence {conf:.2f} based on current telemetry."
       ver = "rf-v1"
     else:
       pairs = [("L", features["l_adj"]), ("S", features["s_adj"]), ("C", features["c_adj"]), ("X", features["x_adj"])]

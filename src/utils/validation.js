@@ -5,7 +5,7 @@ export function toNumber(v, def = null) {
 }
 
 export function isValidBand(band) {
-  return ["L", "S", "C", "X"].includes(band);
+  return ["L", "S", "C", "X", "DEMO"].includes(band);
 }
 
 export function sanitizeReading(raw) {
